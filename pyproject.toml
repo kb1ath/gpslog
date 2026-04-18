@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gpslog"
+version = "0.0.1"
+description = "Local background GPS logger + MCP server. Reads gpsd, logs fixes to SQLite, answers where-was-I-at-X over stdio MCP."
+requires-python = ">=3.11"
+authors = [{ name = "Benny" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+    "ruff==0.6.9",
+    "mypy==1.11.2",
+    "pytest==8.3.3",
+]
+
+[project.scripts]
+gpslog = "gpslog.daemon:main"
+gpslog-mcp = "gpslog.mcp.server:main"
+
+[tool.setuptools.packages.find]
+include = ["gpslog*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
+python_version = "3.11"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+markers = [
+    "unit: fast pure-function tests",
+    "integration: modules against stubs",
+    "hardware: requires a live gpsd connection",
+]

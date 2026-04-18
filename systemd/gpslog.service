@@ -1,0 +1,22 @@
+[Unit]
+Description=gpslog — background GPS fix logger
+# Run after gpsd if it's a user-visible service; RFCOMM setup
+# lives in a separate system unit, not here.
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The console entry point picks up config + data path from
+# ~/.config/gpslog/config.toml and XDG_DATA_HOME. Override via
+# Environment= below if you need a custom location.
+ExecStart=%h/LLM_PROJECTS/gpslog/.venv/bin/gpslog
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+# Keep the log writeable, the DB at ~/.local/share/gpslog/log.db.
+# Environment=GPSLOG_DATA_DIR=%h/.local/share/gpslog
+
+[Install]
+WantedBy=default.target
